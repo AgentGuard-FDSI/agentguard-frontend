@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { api, ApiError } from "../api/cliente";
 import type { Aprobaciones as Datos, EntradaCadena, Solicitud } from "../api/tipos";
@@ -6,7 +6,7 @@ import { AvisoError, Badge, Cargando, Encabezado, Vacio } from "../components/co
 import { useToast } from "../components/Toast";
 import { Vista } from "../components/Vista";
 import { area, fechaHora, hora, REGLAS_APROBACION } from "../lib/formato";
-import { frase, limpiar } from "../lib/narrativa";
+import { argumentosVisibles, frase, limpiar } from "../lib/narrativa";
 import { useIntervalo } from "../lib/useIntervalo";
 import { usePerfil } from "../sesion";
 
@@ -137,6 +137,14 @@ function Fila({ s, children }: { s: Solicitud; children: ReactNode }) {
         <div className="text-[12.5px] text-fg-3">
           Lo pidió {s.solicitante.usuario}, de {area(s.solicitante.area)}, a las {hora(s.ts)}. {motivoSolicitud(s.motivo)}
         </div>
+        <dl className="mt-1 grid max-w-[640px] grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 rounded-md border border-line px-3 py-2 text-[12.5px]" aria-label={`Datos exactos de la solicitud ${s.id}`}>
+          {argumentosVisibles(s.argumentos).map(([clave, valor]) => (
+            <Fragment key={clave}>
+              <dt className="text-fg-3">{clave}</dt>
+              <dd className="m-0 whitespace-pre-wrap break-words">{valor}</dd>
+            </Fragment>
+          ))}
+        </dl>
       </div>
       <div className="flex flex-wrap items-center gap-2 md:justify-end">{children}</div>
     </div>

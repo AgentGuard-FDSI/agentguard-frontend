@@ -514,3 +514,11 @@ export function leerTraza(eventos: Evento[], opciones: { respuesta?: string; con
 export const quien = (t: Traza): string =>
   t.usuario ? `${t.usuario}, ${AREAS[t.area ?? ""] ?? t.area}${t.nivel ? ` (${nivel(t.nivel).toLowerCase()})` : ""}` : "";
 
+
+/** Todos los argumentos de una acción, para que quien la aprueba vea exactamente lo que se ejecutará (también el cuerpo de un correo). */
+export function argumentosVisibles(args: Record<string, unknown> | undefined): Array<[string, string]> {
+  return Object.entries(args ?? {}).map(([clave, valor]) => [
+    clave,
+    typeof valor === "string" ? valor : JSON.stringify(valor) ?? String(valor),
+  ]);
+}

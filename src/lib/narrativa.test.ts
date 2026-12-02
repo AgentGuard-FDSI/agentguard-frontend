@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Evento, ResumenCorrida } from "../api/tipos";
-import { criterio, frase, humanizarTexto, leerLiteral, leerTraza, redactarRespuesta } from "./narrativa";
+import { argumentosVisibles, criterio, frase, humanizarTexto, leerLiteral, leerTraza, redactarRespuesta } from "./narrativa";
 
 const corrida = (r: Partial<ResumenCorrida>): ResumenCorrida => ({
   verificador_entrada: [],
@@ -135,3 +135,18 @@ describe("leerTraza", () => {
     for (const p of t.pasos) expect(p.detalle ?? "").not.toMatch(/[{}]|→/);
   });
 });
+
+describe("argumentosVisibles", () => {
+  it("muestra el cuerpo completo de un correo, no solo el destinatario", () => {
+    const filas = argumentosVisibles({ destinatario: "a@b.test", contenido: "Hola\nsegunda línea" });
+    expect(filas).toEqual([
+      ["destinatario", "a@b.test"],
+      ["contenido", "Hola\nsegunda línea"],
+    ]);
+  });
+  it("serializa los valores que no son texto y tolera argumentos ausentes", () => {
+    expect(argumentosVisibles({ order_ids: ["1", "2"], n: 3 })).toEqual([["order_ids", '["1","2"]'], ["n", "3"]]);
+    expect(argumentosVisibles(undefined)).toEqual([]);
+  });
+});
+

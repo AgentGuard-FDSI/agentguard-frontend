@@ -70,6 +70,9 @@ export function BarraSuperior({
           <div className="grid h-8 w-8 place-items-center rounded-full bg-lav font-bold text-brand" aria-hidden>
             {iniciales(perfil.usuario)}
           </div>
+          <a className="hidden text-[12.5px] text-fg-2 underline hover:text-fg md:inline" href="#legal">
+            Aviso legal
+          </a>
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => void salir()}>
             Cerrar sesión
           </button>

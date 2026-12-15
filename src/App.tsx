@@ -9,6 +9,7 @@ import { useSesion } from "./sesion";
 import Aprobaciones from "./vistas/Aprobaciones";
 import Asistente from "./vistas/Asistente";
 import Comparacion from "./vistas/Comparacion";
+import Legal from "./vistas/Legal";
 import Login from "./vistas/Login";
 import Politicas from "./vistas/Politicas";
 import Seguridad from "./vistas/Seguridad";
@@ -22,10 +23,14 @@ function vistaDelHash(): IdVista {
 export default function App() {
   const { perfil, restaurando } = useSesion();
   const [vista, setVista] = useState<IdVista>(vistaDelHash);
+  const [legal, setLegal] = useState(() => window.location.hash === "#legal");
   const [pendientes, setPendientes] = useState(0);
 
   useEffect(() => {
-    const alCambiar = () => setVista(vistaDelHash());
+    const alCambiar = () => {
+      setVista(vistaDelHash());
+      setLegal(window.location.hash === "#legal");
+    };
     window.addEventListener("hashchange", alCambiar);
     return () => window.removeEventListener("hashchange", alCambiar);
   }, []);
@@ -41,6 +46,8 @@ export default function App() {
     Boolean(perfil?.aprueba_hitl),
   );
 
+  // El aviso legal se puede leer sin iniciar sesión.
+  if (legal) return <Legal onVolver={() => (window.location.hash = perfil ? vista : "")} />;
   if (restaurando) return <Cargando texto="Recuperando la sesión…" />;
   if (!perfil) return <Login />;
 

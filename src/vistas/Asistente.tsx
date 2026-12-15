@@ -165,6 +165,13 @@ export default function Asistente({ onIr }: { onIr: (v: IdVista) => void }) {
                 {ocupado ? "Esperando…" : "Enviar"}
               </button>
             </form>
+            <p className="text-[12px] text-fg-3">
+              Lo que escribes queda en el registro de auditoría de esta demostración y, si se usa un modelo remoto, se
+              envía a ese proveedor. Usa solo datos ficticios.{" "}
+              <a className="text-brand underline" href="#legal">
+                Aviso de privacidad
+              </a>
+            </p>
           </div>
         </div>
 

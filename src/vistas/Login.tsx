@@ -44,7 +44,7 @@ export default function Login() {
         <form onSubmit={enviar} noValidate className="flex w-full max-w-[380px] flex-col gap-4 rounded-2xl border border-line bg-surface p-7 shadow-panel">
           <div>
             <Wordmark className="text-[26px]" />
-            <div className="text-[13px] text-fg-3">ANDIMARKET S.A.S.</div>
+            <div className="text-[13px] text-fg-3">ANDIMARKET S.A.S. · empresa ficticia (caso de estudio)</div>
           </div>
           <h2>Iniciar sesión</h2>
           <label className="flex flex-col gap-1.5">
@@ -76,6 +76,13 @@ export default function Login() {
           <button className="btn btn-primary" type="submit" disabled={enviando}>
             {enviando ? "Ingresando…" : "Ingresar"}
           </button>
+          <p className="text-[12.5px] text-fg-2">
+            Al ingresar aceptas los{" "}
+            <a className="text-brand underline" href="#legal">
+              términos de uso y el aviso de privacidad
+            </a>
+            . Es una demostración: usa solo datos ficticios.
+          </p>
         </form>
       </div>
     </div>

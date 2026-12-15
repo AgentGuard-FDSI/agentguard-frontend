@@ -10,7 +10,7 @@ const CELDA: Record<Accion | "none", string> = {
   ALLOW: "h-3 w-3 rounded-full bg-allow-dot",
   HITL: "h-3 w-3 rounded-full bg-hitl-dot",
   BLOCK: "h-3 w-3 rounded-full bg-block-dot",
-  none: "h-0.5 w-3 rounded-sm bg-line-2",
+  none: "h-0.5 w-3 rounded-sm bg-fg-3",
 };
 
 const RIESGO: Record<string, string> = { LOW: "bajo", MEDIUM: "medio", HIGH: "alto", CRITICAL: "crítico" };
